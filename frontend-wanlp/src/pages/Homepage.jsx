@@ -1,40 +1,108 @@
 import { useState } from "react";
-import { Button, TextField, Container, Typography, Paper } from "@mui/material";
+import { Button, TextField, Container, Typography, Paper, Grid } from "@mui/material";
 import PieChart from "../components/PieChart";
+import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 
 const Homepage = () => {
   const [text, setText] = useState("");
-  const [analysis, setAnalysis] = useState(false);
+  const [analysis, setAnalysis] = useState(null);
+  const [category, setCategory] = useState(""); 
+  const [hatePhrases, setHatePhrases] = useState([]); 
 
   const handleAnalyze = () => {
-
     if (!text.trim()) return;
-    const mockResult = Math.random() < 0.5 ? "Hate Speech Detected" : "No Hate Speech Detected";
-    setAnalysis(mockResult);
+
+    // Mock result: Simulating analysis outcome
+    const isHateSpeech = Math.random() < 0.5;
+    const result = isHateSpeech ? "Hate Speech Detected" : "No Hate Speech Detected";
+    
+    // Mock categories
+    const categories = ["Racism", "Sexism", "Religious Hate", "Political Hate"];
+    const randomCategory = isHateSpeech ? categories[Math.floor(Math.random() * categories.length)] : "";
+
+    // Mock hate phrases
+    const mockHatePhrases = [
+      "This is an example hate speech phrase 1 lorem ipsum dolor sit amet consectetur adipiscing elit",
+      "Example hate speech phrase 2 lorem ipsum dolor sit amet consectetur adipiscing elit ",
+      "lorem ipsum dolor sit amet consectetur adipiscing elit example hate speech phrase 3",
+      "This is an example hate speech phrase 1 lorem ipsum dolor sit amet consectetur adipiscing elit",
+      "Example hate speech phrase 2 lorem ipsum dolor sit amet consectetur adipiscing elit ",
+      "lorem ipsum dolor sit amet consectetur adipiscing elit example hate speech phrase 3",
+    ];
+    const detectedPhrases = isHateSpeech ? mockHatePhrases : [];
+
+    setAnalysis(result);
+    setCategory(randomCategory);
+    setHatePhrases(detectedPhrases);
   };
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 4, display: "flex", flexDirection: "column", gap: 2 }}>
+    <Container maxWidth="md" sx={{ mt: 4, display: "flex", flexDirection: "column", gap: 2 , height: "100vh", justifyContent: "center"}}>
       <Typography variant="h4" align="center">Arabic Hate Speech Detector</Typography>
+      
       <TextField
         label="Enter text here..."
         multiline
         rows={8}
         variant="outlined"
-        fullWidth
         value={text}
         onChange={(e) => setText(e.target.value)}
+        sx={{ width: "70%", mb: 2, alignSelf: "center" }}
       />
-      <Button variant="contained" color="primary" onClick={handleAnalyze} 
+      
+      <Button 
+        variant="contained" 
+        color="primary" 
+        onClick={handleAnalyze} 
         sx={{ width: "30%", alignSelf: "center" }}>
         Analyze
       </Button>
+
       {analysis && (
         <>
-            <Paper elevation={3} sx={{ p: 2, mt: 2, textAlign: "center", bgcolor: analysis.includes("No") ? "lightgreen" : "lightcoral" }}>
-                <Typography variant="h6">{analysis}</Typography>
-            </Paper>
-            <PieChart />
+          <Paper elevation={3} sx={{ p: 2, mt: 2, textAlign: "center", bgcolor: analysis.includes("No") ? "lightgreen" : "lightcoral" }}>
+            <Typography variant="h6">{analysis}</Typography>
+          </Paper>
+
+          {!analysis.includes("No") && (
+            <>
+              <Grid sx={{display: "flex", justifyContent: "space-around", gap: 10, mt: 2}}>
+                <Grid item >
+                  <PieChart />
+                </Grid>
+
+                <Grid item container spacing={2} direction="column">
+                  <Grid item>
+                    <Paper elevation={3} sx={{ p: 2, bgcolor: "lightyellow" }}>
+                      <Typography variant="h6" sx={{ textAlign: "center", fontWeight: "bold" }}>Category</Typography>
+                      <Typography variant="body1" sx={{ textAlign: "center" }}>{category}</Typography>
+                    </Paper>
+                  </Grid>
+                  {hatePhrases.length > 0 && (
+                    <Grid item sx={{ display: "flex", justifyContent: "center", flexWrap: "wrap", maxHeight: "220px", overflowY: "auto"}}>
+                      <Paper elevation={3} sx={{ p: 2, bgcolor: "lightgray" }}>
+                        <Typography variant="h6" sx={{ fontWeight: "bold", position: "sticky", top: 0, bgcolor: "lightgray", textAlign: "center"}}>Hate Speech Phrases</Typography>
+                        <ul style={{  padding: 0}}>
+                          {hatePhrases.map((phrase, index) => (
+                            <li key={index} style={{ marginBottom: "8px", marginLeft: "20px" }}>
+                              <Typography variant="body1">{phrase}</Typography>
+                            </li>
+                          ))}
+                        </ul>
+                      </Paper>
+                    </Grid>
+                  )}
+                </Grid>
+              </Grid>
+              <Button 
+                variant="contained" 
+                color="secondary" 
+                endIcon={ <LibraryBooksIcon />}
+                sx={{ width: "30%", alignSelf: "center", mt: 2 }}>
+                View Text
+              </Button>
+            </>
+          )}
         </>
       )}
     </Container>

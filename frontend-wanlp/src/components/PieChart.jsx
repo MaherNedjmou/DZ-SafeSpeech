@@ -23,11 +23,16 @@ const data = {
 const options = {
     responsive: true,
     maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            position: 'bottom',
+        },
+    },
 };
 
 const PieChart = () => {
     return (
-        <div style={{ width: '400px', height: '400px', margin: 'auto' }}>
+        <div style={{ width: '300px', height: '300px', margin: 'auto' }}>
             <Pie data={data} options={options} />
         </div>
     );
