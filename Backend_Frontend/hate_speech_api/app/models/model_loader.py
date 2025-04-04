@@ -13,7 +13,7 @@ def load_model():
     try:
         model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH, local_files_only=True)
         tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, local_files_only=True)
-        print("✅ Modèle chargé avec succès !")
+        print("Modèle chargé avec succès !")
         return model, tokenizer
     except Exception as e:
         print(f" Erreur de chargement du modèle : {e}")
