@@ -14,6 +14,7 @@
     "@emotion/styled": "^11.14.0",
     "@mui/icons-material": "^7.0.0",
     "@mui/material": "^7.0.0",
+    "axios": "^1.8.4",
     "chart.js": "^4.4.8",
     "frontend-wanlp": "file:",
     "react": "^19.0.0",
