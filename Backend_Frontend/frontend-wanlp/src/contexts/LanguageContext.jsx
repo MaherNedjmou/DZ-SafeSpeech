@@ -3,7 +3,7 @@ import { createContext, useState, useContext, useEffect } from 'react';
 // Define translations
 const translations = {
   en: {
-    title: "Arabic Hate Speech Detector",
+    title: "Algerian & Arabic Hate Speech Detector",
     welcome: "Welcome to",
     subtitle: "Analyze text for hate speech in Arabic and Algerian dialect",
     textFieldLabel: "Enter text to analyze...",
@@ -14,7 +14,7 @@ const translations = {
     copiedTooltip: "Copied!",
     categoryTitle: "Category",
     categoryTooltip: "The type of hate speech detected in the text",
-    hateContentTitle: "Hate Content Analysis",
+    hateContentTitle: "Offensive Content Analysis",
     hateContentTooltip: "Percentage of hate speech content in the text",
     ofTextContains: "of the text contains hate speech",
     confidenceTitle: "Confidence Analysis",
@@ -24,9 +24,9 @@ const translations = {
     explanationTitle: "Explanation",
     explanationTooltip: "Explanation of the hate speech detected",
     noExplanation: "No explanation available",
-    highlightedTextTitle: "Hate Words",
-    highlightedTextTooltip: "Text with hate speech content highlighted",
-    potentialHateWords: "Potential Hate Words",
+    highlightedTextTitle: "Potential suspecious words",
+    highlightedTextTooltip: "Text with potential hate content highlighted",
+    potentialHateWords: "Potential Suspecious Words",
     hateSpeech: "Hate Speech",
     noHateSpeech: "No Hate Speech",
     errorAnalysis: "Error during analysis. Please try again later.",
@@ -44,7 +44,7 @@ const translations = {
     noCountriesAvailable: "No geographic data available for this content"
   },
   ar: {
-    title: "كاشف خطاب الكراهية العربي",
+    title: "كاشف خطاب الكراهية الجزائرية والعربية",
     welcome: "مرحبًا بك في",
     subtitle: "تحليل النص للكشف عن خطاب الكراهية باللغة العربية واللهجة الجزائرية",
     textFieldLabel: "أدخل النص للتحليل...",
@@ -85,7 +85,7 @@ const translations = {
     noCountriesAvailable: "لا توجد بيانات جغرافية متاحة لهذا المحتوى"
   },
   fr: {
-    title: "Détecteur de Discours Haineux Arabe",
+    title: "Détecteur de Discours Haineux en Arabe et en Dialecte Algerien",
     welcome: "Bienvenue sur",
     subtitle: "Analyser le texte pour détecter les discours haineux en arabe et en dialecte algérien",
     textFieldLabel: "Entrez le texte à analyser...",
@@ -96,7 +96,7 @@ const translations = {
     copiedTooltip: "Copié!",
     categoryTitle: "Catégorie",
     categoryTooltip: "Le type de discours haineux détecté dans le texte",
-    hateContentTitle: "Analyse du Contenu Haineux",
+    hateContentTitle: "Analyse du Contenu offensif",
     hateContentTooltip: "Pourcentage de contenu haineux dans le texte",
     ofTextContains: "du texte contient un discours haineux",
     confidenceTitle: "Analyse de Confiance",
@@ -107,8 +107,8 @@ const translations = {
     explanationTooltip: "Explication du discours haineux détecté",
     noExplanation: "Aucune explication disponible",
     highlightedTextTitle: "Mots Surlignés",
-    highlightedTextTooltip: "Texte avec contenu haineux surligné",
-    potentialHateWords: "Mots Potentiellement Haineux",
+    highlightedTextTooltip: "Texte avec contenu potentiellement haineux surligné",
+    potentialHateWords: "Mots Potentiellement Suspects",
     hateSpeech: "Discours Haineux",
     noHateSpeech: "Pas de Discours Haineux",
     errorAnalysis: "Erreur lors de l'analyse. Veuillez réessayer plus tard.",

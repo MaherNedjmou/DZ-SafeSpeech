@@ -271,7 +271,7 @@ const Homepage = () => {
               fontWeight="bold"
               sx={{ mb: 2, textShadow: "0 2px 4px rgba(0,0,0,0.5)" }}
             >
-              {t('welcome')} DZ-SafeText
+              {t('welcome')} DZ-SafeSpeech
             </Typography>
             <Typography 
               variant="h5" 
@@ -288,7 +288,6 @@ const Homepage = () => {
               color="text.secondary"
               sx={{ mb: 5 }}
             >
-              {t('subtitle')}
             </Typography>
           </motion.div>
 

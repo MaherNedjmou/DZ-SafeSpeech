@@ -8,8 +8,8 @@ from peft import PeftModel
 genai.configure(api_key="AIzaSyCupsPTvx4YJ-tn28h1YaKaEcoZ7h2GNt4")
 
 # Paths
-BASE_MODEL_PATH = r"C:\Users\hp\Downloads\dziri_binary_model\dziri_binary_model"  # Your old local model
-LORA_MODEL_PATH = r"C:\Users\hp\Downloads\dziri_binary_model\dziri_binary_lora"  # Your LoRA fine-tuned model
+BASE_MODEL_PATH = r"C:\Users\hp\Downloads\dziri_binary_final\dziri_binary_final"  # base model
+LORA_MODEL_PATH = r"C:\Users\hp\Downloads\dziri_binary_final\dziri_lora_2"  # lora adapter
 
 def load_model():
     print(f"Loading base model from: {BASE_MODEL_PATH}")
@@ -169,7 +169,7 @@ def extract_hate_words(text, threshold=0.5):
 
 def highlight_hate_words(text, hate_words):
     if not hate_words:
-        return text
+         return f"<span style='background-color: #BC3F5C'>{text}</span>"
         
     pattern = "(" + "|".join(re.escape(word["word"]) for word in hate_words) + ")"
     
@@ -234,5 +234,5 @@ def predict_hate_speech(text, language="en"):
         "highlighted_html": highlighted_html,
         "hate_percentage": hate_word_percentage,
         "hate_confidence_percentage": hate_confidence_percentage,
-        "countries": countries  # Add countries to the response
+        "countries": countries  
     }
